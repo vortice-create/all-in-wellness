@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUpRight, Phone, Mail, MapPin, Instagram, Facebook, Play, Star, Quote } from "lucide-react";
 import logo from "@/assets/allin-logo.png";
-import { nav, studio, glofox, type Plan, type IgPost, blackFridayPromo } from "@/lib/site";
+import { nav, studio, glofox, type Plan, type IgPost } from "@/lib/site";
 import { useContent } from "@/hooks/use-content";
 import type { SiteContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -147,10 +147,6 @@ export function PageHero({ eyebrow, title, intro, img, children }: { eyebrow: st
   );
 }
 
-export function PromoBadge({ children }: { children: ReactNode }) {
-  return <p className="mt-3 rounded-[12px] bg-peri-tint px-3 py-2 text-sm font-semibold text-primary">{children}</p>;
-}
-
 export function PriceCard({ plan, tone = "bg-card" }: { plan: Plan; tone?: string }) {
   return (
     <article className={cn("flex flex-col rounded-[20px] border p-6 shadow-soft", tone)}>
@@ -158,7 +154,6 @@ export function PriceCard({ plan, tone = "bg-card" }: { plan: Plan; tone?: strin
       <p className="mt-3 font-serif text-4xl text-navy">{plan.price}</p>
       <p className="mt-1 text-sm font-semibold text-muted-foreground">{plan.note}</p>
       {plan.detail && <p className="mt-3 text-sm text-muted-foreground">{plan.detail}</p>}
-      {blackFridayPromo.packNames.includes(plan.name) && <PromoBadge>{blackFridayPromo.packs}</PromoBadge>}
       <div className="mt-auto pt-6"><PillLink href={plan.href} className="w-full">{plan.cta}</PillLink></div>
     </article>
   );
@@ -233,8 +228,8 @@ export function BookingCTA() {
       <div className="container-site">
         <div className="cta-gradient relative isolate overflow-hidden rounded-[22px] px-6 py-14 text-center text-navy-foreground md:px-16">
           <p className="eyebrow text-mint">Your first step</p>
-          <h2 className="mx-auto mt-3 max-w-2xl text-3xl md:text-5xl">Three classes. Two weeks. <em className="font-normal italic">$79.</em></h2>
-          <p className="mx-auto mt-4 max-w-lg text-navy-foreground/85">Try Reformer Pilates and Interval Training in Babylon with expert, physical-therapy-informed guidance. Offer ends 11/30.</p>
+          <h2 className="mx-auto mt-3 max-w-2xl text-3xl md:text-5xl">Three classes. Two weeks. <em className="font-normal italic">$99.</em></h2>
+          <p className="mx-auto mt-4 max-w-lg text-navy-foreground/85">Try Reformer Pilates and Interval Training in Babylon with expert, physical-therapy-informed guidance.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <PillLink href={glofox.memberships} variant="light">Book now</PillLink>
             <PillLink href="/classes" variant="ghostLight">See the schedule</PillLink>

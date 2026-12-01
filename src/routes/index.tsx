@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { CalendarDays, Instagram, Award, MapPin, Phone } from "lucide-react";
-import { PillLink, Stamp, SectionHead, PriceCard, FaqList, BookingCTA, ReviewGrid, InstagramGrid, InstructorSection, PromoBadge } from "@/components/site/ui";
+import { PillLink, Stamp, SectionHead, PriceCard, FaqList, BookingCTA, ReviewGrid, InstagramGrid, InstructorSection } from "@/components/site/ui";
 import truemedLogo from "@/assets/truemed-logo.png";
 import { useContent } from "@/hooks/use-content";
-import { glofox, photos, studio, businessJsonLd, faqJsonLd, fetchInstagram, ld, pageHead, blackFridayPromo } from "@/lib/site";
+import { glofox, photos, studio, businessJsonLd, faqJsonLd, fetchInstagram, ld, pageHead } from "@/lib/site";
 
 const igQuery = queryOptions({ queryKey: ["instagram"], queryFn: fetchInstagram, staleTime: 60 * 60_000 });
 
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
       title: "Reformer Pilates in Babylon, NY | All In Health & Wellness",
-      description: "Reformer Pilates and interval training in Babylon, NY, led by Dr. Judi Luttieri, DPT. New clients: 3 classes for $79. Book online today.",
+      description: "Reformer Pilates and interval training in Babylon, NY, led by Dr. Judi Luttieri, DPT. New clients: 3 classes for $99. Book online today.",
       path: "/",
       image: photos.share,
       scripts: [ld(businessJsonLd()), ld(faqJsonLd())],
@@ -21,13 +21,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const blackFridaySpecials = [
-  { title: "Purchase an annual membership", accent: "Get your 12th month free", href: glofox.memberships, cta: "Join annual" },
-  { title: "Get 3 classes", accent: "For $79", href: glofox.memberships, cta: "Claim offer" },
-  { title: "30 Day Reset", accent: "For $299", href: "/coaching", cta: "Start the Reset" },
-  { title: "Buy a 10 or 20 pack", accent: "Get 3 classes free", href: glofox.memberships, cta: "Buy a pack" },
-  { title: "Refer a friend", accent: "Get 1 free class and raffle entry", href: "/contact", cta: "Refer a friend" },
-];
 
 function Home() {
   const { data: igPosts } = useSuspenseQuery(igQuery);
@@ -52,34 +45,11 @@ function Home() {
           </div>
           <aside aria-label="Intro offer" className="rounded-[20px] bg-background p-6 text-foreground shadow-soft">
             <p className="eyebrow text-primary">New client intro offer</p>
-            <p className="mt-2 font-serif text-5xl text-navy">$79</p>
+            <p className="mt-2 font-serif text-5xl text-navy">$99</p>
             <p className="mt-1 font-semibold">3 classes, used within 2 weeks</p>
-            <p className="mt-1 text-sm font-semibold text-primary">Offer ends 11/30</p>
             <p className="mt-2 text-sm text-muted-foreground">Try Total Body Reformer and Interval Training before you commit.</p>
             <PillLink href={glofox.memberships} className="mt-5 w-full">Claim intro offer</PillLink>
           </aside>
-        </div>
-      </section>
-
-      {/* Black Friday Week specials */}
-      <section aria-labelledby="black-friday" className="section-y pb-0">
-        <div className="container-site">
-          <div className="rounded-[22px] border bg-card p-8 shadow-soft md:p-12">
-            <div className="text-center">
-              <p className="eyebrow text-primary">Limited time</p>
-              <h2 id="black-friday" className="mt-2 text-3xl md:text-5xl">Black Friday Week <em className="font-normal italic">Specials</em></h2>
-              <p className="mt-2 font-semibold text-muted-foreground">Offers end 11/30</p>
-            </div>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {blackFridaySpecials.map((s) => (
-                <div key={s.title} className="border-l-2 border-primary/40 pl-4">
-                  <h3 className="text-xl">{s.title}</h3>
-                  <p className="mt-1 font-serif text-2xl italic text-primary">{s.accent}</p>
-                  <PillLink href={s.href} variant="outline" className="mt-3 py-1.5 text-xs">{s.cta}</PillLink>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -129,13 +99,11 @@ function Home() {
             <article className="rounded-[20px] border bg-card p-6 shadow-soft">
               <h3 className="text-xl">Class packages</h3>
               <ul className="mt-4 space-y-2 text-sm">{packages.map((p) => <li key={p.name} className="flex justify-between gap-2"><span>{p.name}</span><strong>{p.price}</strong></li>)}</ul>
-              <PromoBadge>{blackFridayPromo.packs.replace("Black Friday: get", "10 or 20 pack: get")}</PromoBadge>
               <PillLink href="/pricing#packages" variant="outline" className="mt-6 w-full">View packages</PillLink>
             </article>
             <article className="rounded-[20px] border bg-card p-6 shadow-soft">
               <h3 className="text-xl">Memberships</h3>
               <ul className="mt-4 space-y-2 text-sm">{memberships.map((m) => <li key={m.name} className="flex justify-between gap-2"><span>{m.name}</span><strong>from {m.annual}/mo</strong></li>)}</ul>
-              <PromoBadge>{blackFridayPromo.annual.replace("Black Friday: pay", "Pay")}</PromoBadge>
               <PillLink href="/pricing#memberships" variant="outline" className="mt-6 w-full">View memberships</PillLink>
             </article>
             <article className="rounded-[20px] border bg-card p-6 shadow-soft">
