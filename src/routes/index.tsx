@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { data: igPosts } = useSuspenseQuery(igQuery);
-  const { classes, introOffer, packages, memberships, privates, coachingReset } = useContent();
+  const { classes, introOffer, memberships, coachingReset } = useContent();
   return (
     <>
       {/* Hero */}
@@ -94,22 +94,26 @@ function Home() {
       <section className="section-y bg-peri-tint">
         <div className="container-site">
           <SectionHead eyebrow="Pricing" title="Ways to join" intro="Start with the intro offer, then choose what fits your week." />
-          <div className="mt-10 grid gap-6 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <PriceCard plan={introOffer} tone="bg-mint-tint" />
-            <article className="rounded-[20px] border bg-card p-6 shadow-soft">
-              <h3 className="text-xl">Class packages</h3>
-              <ul className="mt-4 space-y-2 text-sm">{packages.map((p) => <li key={p.name} className="flex justify-between gap-2"><span>{p.name}</span><strong>{p.price}</strong></li>)}</ul>
-              <PillLink href="/pricing#packages" variant="outline" className="mt-6 w-full">View packages</PillLink>
-            </article>
-            <article className="rounded-[20px] border bg-card p-6 shadow-soft">
-              <h3 className="text-xl">Memberships</h3>
-              <ul className="mt-4 space-y-2 text-sm">{memberships.map((m) => <li key={m.name} className="flex justify-between gap-2"><span>{m.name}</span><strong>from {m.annual}/mo</strong></li>)}</ul>
-              <PillLink href="/pricing#memberships" variant="outline" className="mt-6 w-full">View memberships</PillLink>
-            </article>
-            <article className="rounded-[20px] border bg-card p-6 shadow-soft">
-              <h3 className="text-xl">Private &amp; evaluation</h3>
-              <ul className="mt-4 space-y-2 text-sm">{privates.map((p) => <li key={p.name} className="flex justify-between gap-2"><span>{p.name}</span><strong>{p.price}</strong></li>)}</ul>
-              <PillLink href="/pricing#private" variant="outline" className="mt-6 w-full">View private sessions</PillLink>
+            <article className="flex flex-col rounded-[20px] border bg-card p-6 shadow-soft md:p-8">
+              <p className="eyebrow text-primary">Make it a habit</p>
+              <h3 className="mt-1 text-2xl">Memberships</h3>
+              <ul className="mt-5 divide-y">
+                {memberships.map((m) => (
+                  <li key={m.name} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 py-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold">{m.name}{m.featured && <span className="ml-2 rounded-full bg-peri-tint px-2 py-0.5 text-xs font-bold text-primary">Most popular</span>}</p>
+                      <p className="text-sm text-muted-foreground">{m.freq}</p>
+                    </div>
+                    <div className="text-right">
+                      <p><span className="font-serif text-2xl text-navy">{m.monthly}</span><span className="text-sm text-muted-foreground">/mo</span></p>
+                      <p className="text-xs text-muted-foreground">{m.annual}/mo annual</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-6"><PillLink href="/pricing#memberships" className="w-full">View memberships</PillLink></div>
             </article>
           </div>
         </div>
