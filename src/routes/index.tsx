@@ -35,7 +35,7 @@ function Home() {
           <div>
             <p className="eyebrow text-mint">Babylon, New York</p>
             <h1 className="mt-3 text-[2.3rem] md:text-6xl">
-              All In Health &amp; Wellness: Reformer Pilates in Babylon, <em className="font-normal italic">built around you.</em>
+              All In Health &amp; Wellness: Reformer Pilates in Babylon, <em className="font-normal italic">{'\n'}built around you.</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-navy-foreground/90">Small-group Reformer and interval classes led by Dr. Judi Luttieri,&nbsp;{'\n'}a Doctor of Physical Therapy. Every level welcome.</p>
             <div className="mt-7 flex flex-wrap gap-3">
