@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { CalendarDays, Instagram, Award, MapPin, Phone } from "lucide-react";
+import { CalendarDays, Instagram, Award, MapPin, Phone, TreePine } from "lucide-react";
 import { PillLink, Stamp, SectionHead, PriceCard, FaqList, BookingCTA, ReviewGrid, InstagramGrid, InstructorSection } from "@/components/site/ui";
 import truemedLogo from "@/assets/truemed-logo.png";
 import { useContent } from "@/hooks/use-content";
-import { glofox, photos, studio, businessJsonLd, faqJsonLd, fetchInstagram, ld, pageHead } from "@/lib/site";
+import { christmasOffers, glofox, photos, studio, businessJsonLd, faqJsonLd, fetchInstagram, ld, pageHead } from "@/lib/site";
 
 const igQuery = queryOptions({ queryKey: ["instagram"], queryFn: fetchInstagram, staleTime: 60 * 60_000 });
 
@@ -50,6 +50,29 @@ function Home() {
             <p className="mt-2 text-sm text-muted-foreground">Try Total Body Reformer and Interval Training before you commit.</p>
             <PillLink href={glofox.memberships} className="mt-5 w-full">Claim intro offer</PillLink>
           </aside>
+        </div>
+      </section>
+
+      {/* Christmas Tree Specials */}
+      <section aria-labelledby="christmas-specials" className="section-y pb-0">
+        <div className="container-site">
+          <div className="relative overflow-hidden rounded-[22px] border bg-mint-tint p-6 shadow-soft md:p-10">
+            <TreePine className="pointer-events-none absolute -bottom-8 -right-6 size-48 text-primary/10" aria-hidden />
+            <div className="relative">
+              <p className="eyebrow text-primary">Exclusive Offers</p>
+              <h2 id="christmas-specials" className="mt-2 max-w-2xl text-3xl md:text-[2.6rem]">All In Christmas Tree <em className="font-normal italic">Special</em></h2>
+              <p className="mt-4 max-w-2xl text-muted-foreground">Four festive ways to move, give and feel your best.</p>
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                {christmasOffers.map((offer) => (
+                  <li key={offer.name} className="flex items-baseline justify-between gap-4 rounded-[16px] border bg-background/85 px-5 py-4">
+                    <span className="font-semibold">{offer.name}</span>
+                    <span className="shrink-0 font-serif text-2xl text-navy">{offer.price}</span>
+                  </li>
+                ))}
+              </ul>
+              <PillLink href="/christmas-specials" className="mt-7">View Christmas specials</PillLink>
+            </div>
+          </div>
         </div>
       </section>
 

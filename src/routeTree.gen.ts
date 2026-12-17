@@ -16,6 +16,7 @@ import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BookingRouteImport } from './routes/booking'
+import { Route as ChristmasSpecialsRouteImport } from './routes/christmas-specials'
 import { Route as ClassesRouteImport } from './routes/classes'
 import { Route as CoachingRouteImport } from './routes/coaching'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -59,6 +60,11 @@ const AuthRoute = AuthRouteImport.update({
 const BookingRoute = BookingRouteImport.update({
   id: '/booking',
   path: '/booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChristmasSpecialsRoute = ChristmasSpecialsRouteImport.update({
+  id: '/christmas-specials',
+  path: '/christmas-specials',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClassesRoute = ClassesRouteImport.update({
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/accessibility': typeof AccessibilityRoute
   '/auth': typeof AuthRoute
   '/booking': typeof BookingRoute
+  '/christmas-specials': typeof ChristmasSpecialsRoute
   '/classes': typeof ClassesRoute
   '/coaching': typeof CoachingRoute
   '/contact': typeof ContactRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/accessibility': typeof AccessibilityRoute
   '/auth': typeof AuthRoute
   '/booking': typeof BookingRoute
+  '/christmas-specials': typeof ChristmasSpecialsRoute
   '/classes': typeof ClassesRoute
   '/coaching': typeof CoachingRoute
   '/contact': typeof ContactRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/accessibility': typeof AccessibilityRoute
   '/auth': typeof AuthRoute
   '/booking': typeof BookingRoute
+  '/christmas-specials': typeof ChristmasSpecialsRoute
   '/classes': typeof ClassesRoute
   '/coaching': typeof CoachingRoute
   '/contact': typeof ContactRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/auth'
     | '/booking'
+    | '/christmas-specials'
     | '/classes'
     | '/coaching'
     | '/contact'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/auth'
     | '/booking'
+    | '/christmas-specials'
     | '/classes'
     | '/coaching'
     | '/contact'
@@ -214,6 +225,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/auth'
     | '/booking'
+    | '/christmas-specials'
     | '/classes'
     | '/coaching'
     | '/contact'
@@ -234,6 +246,7 @@ export interface RootRouteChildren {
   AccessibilityRoute: typeof AccessibilityRoute
   AuthRoute: typeof AuthRoute
   BookingRoute: typeof BookingRoute
+  ChristmasSpecialsRoute: typeof ChristmasSpecialsRoute
   ClassesRoute: typeof ClassesRoute
   CoachingRoute: typeof CoachingRoute
   ContactRoute: typeof ContactRoute
@@ -293,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/booking'
       fullPath: '/booking'
       preLoaderRoute: typeof BookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/christmas-specials': {
+      id: '/christmas-specials'
+      path: '/christmas-specials'
+      fullPath: '/christmas-specials'
+      preLoaderRoute: typeof ChristmasSpecialsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/classes': {
@@ -397,6 +417,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccessibilityRoute: AccessibilityRoute,
   AuthRoute: AuthRoute,
   BookingRoute: BookingRoute,
+  ChristmasSpecialsRoute: ChristmasSpecialsRoute,
   ClassesRoute: ClassesRoute,
   CoachingRoute: CoachingRoute,
   ContactRoute: ContactRoute,

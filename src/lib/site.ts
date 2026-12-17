@@ -66,6 +66,13 @@ export const privates: Plan[] = [
 
 export const coachingReset: Plan = { name: "30-Day Reset", price: "$299", note: "Starts the 1st of each month", href: glofox.memberships, cta: "Start the Reset" };
 
+export const christmasOffers: Plan[] = [
+  { name: "5-Person Private Session", price: "$170", note: "1 session for 5 people", href: glofox.memberships, cta: "Book private session" },
+  { name: "5 Class “Topper”", price: "$200", note: "5 classes", detail: "Must already have a Membership or Package.", href: glofox.memberships, cta: "Get the Topper" },
+  { name: "3 Class “Intro Pkg.”", price: "$99", note: "3 classes", detail: "Includes Gift Tote Bag with Candle & Pilates Socks.", href: glofox.memberships, cta: "Claim intro package" },
+  { name: "3 Month Wellness Coaching & App", price: "$299", note: "A $450 value!", detail: "Includes 3 months of wellness coaching and app access.", href: glofox.memberships, cta: "Get coaching offer" },
+];
+
 export const cancellationPolicy = "Classes must be cancelled at least 5 hours before the start of class. Cancellations made within 5 hours of class are charged a $20 cancel fee and lose the credit for the class.";
 
 export const classes = [
