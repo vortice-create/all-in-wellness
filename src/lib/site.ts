@@ -69,7 +69,7 @@ export const coachingReset: Plan = { name: "30-Day Reset", price: "$299", note: 
 export const christmasOffers: Plan[] = [
   { name: "5-Person Private Session", price: "$170", note: "1 session for 5 people", href: glofox.memberships, cta: "Book private session" },
   { name: "5 Class “Topper”", price: "$200", note: "5 classes", detail: "Must already have a Membership or Package.", href: glofox.memberships, cta: "Get the Topper" },
-  { name: "3 Class “Intro Pkg.”", price: "$99", note: "3 classes", detail: "Includes Gift Tote Bag with Candle & Pilates Socks.", href: glofox.memberships, cta: "Claim intro package" },
+  { name: "3 Class “Intro Package”", price: "$99", note: "3 classes", detail: "Includes Gift Tote Bag with Candle & Pilates Socks.", href: glofox.memberships, cta: "Claim intro package" },
   { name: "3 Month Wellness Coaching & App", price: "$299", note: "A $450 value!", detail: "Includes 3 months of wellness coaching and app access.", href: glofox.memberships, cta: "Get coaching offer" },
 ];
 
